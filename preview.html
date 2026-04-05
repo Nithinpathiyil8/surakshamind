@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SurakshaMind</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0a1628,#020812);
+  color: #fff;
+  margin: 0;
+}
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+h2 {
+  margin-bottom: 5px;
+}
+
+p {
+  color: #9fb3c8;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  background: #0f1f35;
+  color: #fff;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #00e5b0;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #132545;
+  border-radius: 12px;
+  display: none;
+}
+
+.highlight {
+  color: #00e5b0;
+  font-weight: bold;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wa {
+  background: linear-gradient(135deg,#25d366,#1a9e4d);
+  color: #fff;
+  margin-top: 15px;
+}
+
+.trust {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #7aa3c8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+<h2>SurakshaMind</h2>
+<p>Check your insurance coverage in 2 minutes</p>
+
+<input type="number" id="age" placeholder="Your Age">
+<input type="number" id="income" placeholder="Monthly Income (₹)">
+<select id="dependents">
+<option value="">Dependents</option>
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3+</option>
+</select>
+<input type="number" id="existing" placeholder="Existing Insurance (₹)">
+
+<div id="output" class="result"></div>
+
+<a id="waLink" href="#" target="_blank">
+<button class="btn wa">Get My Plan on WhatsApp</button>
+</a>
+
+<div class="trust">
+✔ No spam | ✔ No data selling | ✔ Only guidance
+</div>
+
+</div>
+</div>
+
+<script>
+
+const inputs = document.querySelectorAll("input, select");
+
+inputs.forEach(i => i.addEventListener("input", calculate));
+
+function calculate(){
+
+let age = parseInt(ageInput()) || 0;
+let income = parseInt(incomeInput()) || 0;
+let dep = parseInt(depInput()) || 0;
+let existing = parseInt(existingInput()) || 0;
+
+if(age===0 || income===0){
+  document.getElementById("output").style.display="none";
+  return;
+}
+
+// Term logic
+let mult = age<30?20:age<40?18:age<50?15:10;
+let term = income*12*(mult+(dep*5));
+
+// Health
+let health = dep>=3?1500000:dep>=2?1000000:500000;
+
+// Gap
+let gap = Math.max(term-existing,0);
+
+// Display
+let out = document.getElementById("output");
+out.style.display="block";
+
+out.innerHTML = `
+<b>Your Result</b><br><br>
+Term: <span class="highlight">₹${(term/10000000).toFixed(2)} Cr</span><br>
+Health: <span class="highlight">₹${(health/100000)} Lakhs</span><br><br>
+Gap: <span class="highlight">₹${(gap/10000000).toFixed(2)} Cr</span>
+`;
+
+// WhatsApp
+let msg = `Hi, I checked my insurance on SurakshaMind.
+Age: ${age}
+Income: ₹${income}
+Dependents: ${dep}
+
+Need Term: ₹${(term/10000000).toFixed(2)} Cr
+Health: ₹${(health/100000)} Lakhs
+
+Please guide me.`;
+
+document.getElementById("waLink").href =
+"https://wa.me/917902451617?text="+encodeURIComponent(msg);
+
+}
+
+function ageInput(){return document.getElementById("age").value;}
+function incomeInput(){return document.getElementById("income").value;}
+function depInput(){return document.getElementById("dependents").value;}
+function existingInput(){return document.getElementById("existing").value;}
+
+</script>
+
+</body>
+</html>
